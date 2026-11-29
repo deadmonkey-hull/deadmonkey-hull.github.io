@@ -3,233 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kirill Osintsev Portfolio</title>
+<title>Kirill Osintsev — AI support bots</title>
+<meta name="description" content="AI support bots that answer from your own website, PDFs and FAQ, show their sources and hand unknown questions to your staff.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday-professional: a freelancer's calm, honest storefront
-   IDEA a chat transcript: the page talks like the bots it sells, question then answer
-   PICTURE the real demo chat in a phone frame + the answer pipeline as one bold route
-   COLOUR ice #dff1f7 ground, ink #06222e, hot pink #ff2e7e accent; night #06222e
-   TYPE Space Grotesk 500/700 + Inter
-   LAYOUT laptop: title + offer left, phone with real chat right; phone: title, phone, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f9);--soft:light-dark(#4a6470,#9bb8c4);--card:light-dark(#ffffff,#0c3142);--line:light-dark(#b9d9e4,#1d4a5c);--pink:#ff2e7e;--deep:light-dark(#06222e,#021720);--deepink:#e6f4f9}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#0b1022;--bg2:#151a36;--card:#1a2042;--card2:#222a52;--line:rgba(255,255,255,.1);--ink:#eef0f8;--soft:#a8b0d0;--mute:#7e87aa;--acc:#ff9b62;--acc2:#ff7457;--acc-soft:#ffc29d;--violet:#8d7bff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px);font-weight:700}
-h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;margin-bottom:18px}
-h3{font-size:20px;font-weight:500;margin-bottom:6px}
-p{margin:0 0 12px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(1100px 700px at 12% -5%,rgba(255,150,100,.12),transparent 60%),radial-gradient(900px 800px at 95% 30%,rgba(110,120,255,.13),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 60%,#141838);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:16px max(5vw,16px);font-weight:600}
-nav .me{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto}
-nav a{text-decoration:none;padding:10px 0}
-nav a:hover{color:var(--pink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
-.lead{font-size:18px;color:var(--soft);max-width:34em;margin-top:18px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:26px;color:var(--soft);font-size:15px}
-.facts b{color:var(--ink)}
-.phone{justify-self:center;width:min(100%,400px);background:var(--deep);border-radius:36px;padding:14px 12px 18px;box-shadow:0 0 0 2px #0b3a4d,24px 24px 0 -2px var(--pink)}
-.phone .bar{display:flex;justify-content:space-between;color:var(--deepink);font-size:13px;padding:2px 14px 10px}
-.phone .bar span:first-child{font-weight:600}
-.chat{display:flex;flex-direction:column;gap:8px;padding:14px 10px;border-radius:20px;background:linear-gradient(160deg,#17384a,#0b2533)}
-.msg{max-width:86%;padding:9px 12px 7px;border-radius:16px;font-size:15px;line-height:1.4;color:#eef7fb}
-.msg time{display:block;text-align:right;font-size:12px;color:#9bb8c4;margin-top:2px}
-.msg.u{align-self:flex-end;background:#2b5f7a;border-bottom-right-radius:5px}
-.msg.b{align-self:flex-start;background:#123447;border:1px solid #23526a;border-bottom-left-radius:5px}
-.msg .src{display:block;margin-top:8px;color:#ff8fb8;font-weight:600}
-.phone .cap{color:#9bb8c4;font-size:13px;padding:10px 14px 0}
-.dark{background:var(--deep);color:var(--deepink)}
-.dark .soft{color:#9bb8c4}
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.route{list-style:none;padding:0;margin:8px 0 0;position:relative}
-.route li{position:relative;padding:0 0 22px 46px}
-.route li::before{content:"";position:absolute;left:12px;top:26px;bottom:-4px;width:4px;background:#1d4a5c}
-.route li:last-child::before{display:none}
-.route .dot{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#e6f4f9;color:#06222e;display:grid;place-items:center;font-weight:700;font-size:14px}
-.route li.hot .dot{background:var(--pink);color:#fff}
-.route h3{color:#e6f4f9}
-.route p{color:#9bb8c4;margin:0}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:4px}
-.out{border:1px solid #1d4a5c;border-radius:14px;padding:12px 14px;font-size:15px;color:#c9dfe7}
-.out b{display:block;color:#e6f4f9}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #1d4a5c}
-th{color:#9bb8c4;font-weight:600}
-td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tr.pick td{color:#fff}
-tr.pick td.n{color:var(--pink);font-weight:700}
-.note{font-size:14px;color:#9bb8c4;margin-top:12px}
-.limits{margin:18px 0 0;padding-left:18px;color:#c9dfe7}
-.limits li{margin-bottom:6px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.card p{color:var(--soft);margin:0}
-.card .ex{margin-top:12px;font-size:14px;color:var(--ink)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
-.steps div{border-top:4px solid var(--ink);padding-top:14px}
-.steps div:nth-child(1){border-color:var(--pink)}
-.steps p{color:var(--soft);margin:0}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tags span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:14px}
-.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
-.contact .box{background:var(--pink);color:#fff;border-radius:22px;padding:26px}
-.contact .box p{margin:0 0 8px}
-.contact .box b{font-family:"Space Grotesk",sans-serif;font-size:20px}
-footer{padding:22px max(5vw,16px);font-size:14px;color:#9bb8c4;background:var(--deep)}
-@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.hero,.case,.about,.contact{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.steps{grid-template-columns:minmax(0,1fr)}.phone{box-shadow:0 0 0 2px #0b3a4d,12px 12px 0 -2px var(--pink)}}
-@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,62px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 12px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+section{padding:clamp(48px,7vw,96px) 0}
+.kicker{display:inline-block;font-weight:600;font-size:15px;color:var(--acc-soft);letter-spacing:.3px;margin-bottom:14px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:36em}
+.soft{color:var(--soft)} .mute{color:var(--mute);font-size:15px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(11,16,34,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;min-height:64px}
+nav .me{font-weight:800;font-size:18px;margin-right:auto;text-decoration:none}
+nav a.l{text-decoration:none;color:var(--soft);font-weight:500;padding:8px 0}
+nav a.l:hover{color:var(--ink)}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);background:rgba(255,255,255,.04);transition:transform .15s}
+.btn.main{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;box-shadow:0 10px 30px rgba(255,116,87,.3)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center;padding-top:clamp(40px,6vw,80px)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.fact{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:15px;color:var(--soft)}
+.fact b{color:var(--ink);font-weight:600}
+.video{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);background:#0b1022;aspect-ratio:16/9}
+.video video{display:block;width:100%;height:100%;object-fit:cover}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.stat{padding:26px 22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.stat .n{font-size:clamp(34px,3.6vw,48px);font-weight:800;color:var(--acc);letter-spacing:-1px;line-height:1}
+.stat .t{color:var(--soft);font-size:15px;margin-top:10px}
+/* case */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:10px}
+ul.check{list-style:none;padding:0;margin:16px 0 0}
+ul.check li{position:relative;padding-left:32px;margin-bottom:12px;color:var(--soft)}
+ul.check li b{color:var(--ink);font-weight:600}
+ul.check li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+ul.check li::after{content:"";position:absolute;left:5px;top:9px;width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.shot{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.shot img{display:block;width:100%;height:auto}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* pipeline */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px;counter-reset:s}
+.step{position:relative;padding:22px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:rgba(255,155,98,.15);color:var(--acc-soft);font-weight:700;margin-bottom:14px}
+.step h3{font-size:17px}
+.step p{font-size:15px;color:var(--soft);margin:0}
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--mute);font-weight:600;font-size:14px}
+.tbl td:not(:first-child),.tbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.best td{color:var(--ink);font-weight:600}
+.tbl tr.best td:first-child::after{content:"used";margin-left:10px;padding:2px 9px;border-radius:999px;background:rgba(255,155,98,.15);color:var(--acc-soft);font-size:12px;font-weight:600}
+.note{margin-top:14px;font-size:15px;color:var(--mute)}
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.card{padding:28px 24px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.card.hl{background:linear-gradient(180deg,#2a2a5a,#1f2448);border-color:rgba(255,155,98,.45)}
+.card .price{margin-top:auto;padding-top:18px;font-weight:700;color:var(--acc-soft)}
+.card p{color:var(--soft);font-size:16px}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.proc div{padding-top:18px;border-top:2px solid rgba(255,155,98,.5)}
+.proc p{color:var(--soft);font-size:16px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;color:var(--soft)}
+.small{padding:22px;border-radius:18px;background:rgba(255,255,255,.03);border:1px dashed var(--line);margin-top:18px}
+/* contact */
+.cta{text-align:center;padding:clamp(40px,6vw,72px) 24px;border-radius:28px;background:linear-gradient(135deg,rgba(255,155,98,.16),rgba(141,123,255,.16));border:1px solid var(--line)}
+.cta .btns{justify-content:center}
+footer{padding:34px 0 50px;color:var(--mute);font-size:14px;text-align:center}
+@media (max-width:980px){
+ .hero,.case,.about{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards,.proc{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){ nav a.l{display:none} .steps{grid-template-columns:minmax(0,1fr)} body{font-size:16px} }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
-<nav>
-  <span class="me">Kirill Osintsev</span>
-  <a href="#work">Demo</a>
-  <a href="#services">Services</a>
-  <a href="#process">How we work</a>
-  <a href="#contact">Contact</a>
-</nav>
+<nav><div class="wrap">
+ <a class="me" href="#top">Kirill Osintsev</a>
+ <a class="l" href="#work">Work</a><a class="l" href="#services">Services</a><a class="l" href="#process">How I work</a>
+ <a class="btn main" href="#contact" style="min-height:40px;padding:0 18px">Contact</a>
+</div></nav>
 
-<header class="band">
-  <div class="wrap hero">
-    <div>
-      <h1>AI chatbots and Telegram bots that know when to say "I don't know"</h1>
-      <p class="lead">I'm an ML/NLP engineer with almost four years in European product companies. I build small AI tools for businesses: bots that answer from your own documents, Telegram bots for bookings and requests, and simple automations.</p>
-      <div class="btns">
-        <a class="btn main" href="#contact">Send me your task</a>
-        <a class="btn" href="#work">See the demo</a>
-      </div>
-      <div class="facts">
-        <span><b>~4 years</b> ML / NLP engineering</span>
-        <span><b>Fixed price</b> agreed upfront</span>
-        <span><b>English, Russian</b></span>
-      </div>
-    </div>
-    <figure class="phone" style="margin:0">
-      <div class="bar"><span>Hotel FAQ bot</span><span>Telegram</span></div>
-      <div class="chat" role="img" aria-label="Telegram chat: the bot answers when breakfast is served, names the FAQ section it used, and says it doesn't know about dinner.">
-        <div class="msg u">/start<time>7:04</time></div>
-        <div class="msg b">Hi! Ask me about Sunny Demo Hotel. It is a fictional hotel. Example: What time is breakfast?<time>7:04</time></div>
-        <div class="msg u">What time is breakfast?<time>7:04</time></div>
-        <div class="msg b">Breakfast is served from 07:00 to 10:30 in the lobby cafe. It costs 8 USD per person.<span class="src">Source: Breakfast</span><time>7:04</time></div>
-        <div class="msg u">Do you serve dinner?<time>7:04</time></div>
-        <div class="msg b">I don't know. I couldn't find this in the hotel FAQ.<time>7:05</time></div>
-      </div>
-      <figcaption class="cap">Messages from a real test of the demo, redrawn. The hotel is fictional.</figcaption>
-    </figure>
+<header class="wrap hero" id="top">
+ <div>
+  <span class="kicker">AI engineer · chatbots for small businesses</span>
+  <h1>Support bots that answer from your own content — and hand over when they don't know</h1>
+  <p class="lead" style="margin-top:20px">I build AI bots that answer your customers from your website, PDFs and FAQ, show the source of every answer, and pass unknown questions to your staff. Tested before you launch, not guessed.</p>
+  <div class="btns">
+   <a class="btn main" href="#contact">Send me your task</a>
+   <a class="btn" href="#work">See the project</a>
   </div>
+  <div class="facts">
+   <span class="fact"><b>~4 years</b> ML / NLP in European product companies</span>
+   <span class="fact"><b>Fixed price</b> agreed upfront</span>
+   <span class="fact"><b>English</b>, Russian</span>
+  </div>
+ </div>
+ <div class="video">
+  <video src="assets/hotel-bot-demo.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Demo video of the hotel support bot"></video>
+ </div>
 </header>
 
-<section class="band dark" id="work">
-  <div class="wrap case">
-    <div>
-      <h2>Demo: a hotel FAQ bot that doesn't guess</h2>
-      <p class="soft">Guests ask the same questions about breakfast, check-out and parking. This bot answers from a short FAQ, shows the source, and says it doesn't know when the FAQ has no answer. It is a personal demo, not client work.</p>
-      <ol class="route">
-        <li><span class="dot">1</span><h3>Guest asks in Telegram</h3><p>"What's the latest I can check out?"</p></li>
-        <li><span class="dot">2</span><h3>Search by meaning</h3><p>An embedding model finds the closest FAQ section, even when the words differ.</p></li>
-        <li class="hot"><span class="dot">3</span><h3>A local model checks the answer</h3><p>A small language model decides one thing: does this section really answer the question?</p></li>
-        <li><span class="dot">4</span><h3>Reply from the FAQ text</h3>
-          <div class="split">
-            <div class="out"><b>Yes</b>The bot sends the FAQ text and its source.</div>
-            <div class="out"><b>No</b>The bot says it doesn't know.</div>
-          </div>
-        </li>
-      </ol>
-      <p class="note">The model does not write the reply, so it can't add new facts. Both models run locally with Ollama, so there is no paid model API. Built with the help of an AI assistant. Stack: Python, aiogram, Ollama, embeddings, BM25.</p>
-    </div>
-    <div>
-      <h3>How I tested it</h3>
-      <p class="soft">Small question sets I wrote during development, half of them without an answer in the FAQ. Not questions from real guests.</p>
-      <div class="scroll">
-        <table>
-          <thead><tr><th>Method</th><th class="n">Set NEW</th><th class="n">Set NEW2</th><th class="n">Wrong answers</th></tr></thead>
-          <tbody>
-            <tr><td>Keyword search</td><td class="n">7/14</td><td class="n">not run</td><td class="n">0</td></tr>
-            <tr><td>Similarity threshold</td><td class="n">10/14</td><td class="n">12/14</td><td class="n">2</td></tr>
-            <tr class="pick"><td>Search + model check (used)</td><td class="n">10/14</td><td class="n">14/14</td><td class="n">0</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">NEW2 was easier for the search, so 14/14 is not the expected accuracy. "Wrong answers" counts replies with the wrong section on these two sets.</p>
-      <h3 style="margin-top:22px">Known limits</h3>
-      <ul class="limits">
-        <li>It misses some answers that are a "no", such as "pets are not allowed".</li>
-        <li>The search sometimes picks the wrong section, and the bot then says it doesn't know.</li>
-        <li>Replies took about 7 to 11 seconds on a PC without a dedicated GPU.</li>
-        <li>English only, 8 short FAQ sections, no conversation memory.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+<section id="work"><div class="wrap">
+ <span class="kicker">Featured project</span>
+ <h2>A support bot for a hotel</h2>
+ <p class="lead">Guests ask the same questions about rooms, breakfast, payment and rules. This Telegram bot answers them from the hotel's own website, guest guide (PDF) and Q&amp;A sheet — and when the answer isn't there, a person takes over.</p>
+ <div class="stats">
+  <div class="stat"><div class="n">22/22</div><div class="t">new questions answered correctly</div></div>
+  <div class="stat"><div class="n">5/5</div><div class="t">honest “I don't know” when the answer isn't in the content</div></div>
+  <div class="stat"><div class="n">0</div><div class="t">made-up answers</div></div>
+  <div class="stat"><div class="n">3.2 s</div><div class="t">average answer time</div></div>
+ </div>
+ <p class="note">Final test: 27 questions the bot had never seen. Settings were chosen on a separate set of 35 harder questions, where it answered 92% correctly with 0 made-up answers.</p>
 
-<section class="band" id="services">
-  <div class="wrap">
-    <h2>What I can build for you</h2>
-    <div class="grid3">
-      <div class="card"><h3>FAQ and document bots</h3><p>A bot that answers customers or staff from your FAQ, price list or documents, and hands over when it isn't sure.</p><p class="ex">For hotels, schools, clinics, online shops.</p></div>
-      <div class="card"><h3>Telegram bots</h3><p>Bookings, orders, requests and notifications, connected to a spreadsheet or your existing tools.</p><p class="ex">For salons, studios, agencies, small shops.</p></div>
-      <div class="card"><h3>Automations</h3><p>Form to spreadsheet to Telegram, emails sorted by AI, simple landing pages, fixes to existing bots.</p><p class="ex">Small, clear tasks done in days.</p></div>
-    </div>
+ <div class="case" style="margin-top:46px">
+  <div>
+   <h3>What it does</h3>
+   <ul class="check">
+    <li><b>Reads the content automatically</b> — website pages, a Q&amp;A spreadsheet and PDF files, split into small sections.</li>
+    <li><b>Answers only from that content</b>, in the customer's language, with a source link under every answer.</li>
+    <li><b>Doesn't guess.</b> If the answer isn't there, the question goes to the staff group in Telegram. Staff reply there and the guest gets the answer in the bot.</li>
+    <li><b>Admin commands</b>: /stats, /unanswered (what to add to the website), /reload (read the website again).</li>
+    <li><b>Any model</b>: Claude, OpenAI GPT, or a private local model when data must stay on your server.</li>
+   </ul>
+   <div class="links">
+    <a class="btn" href="https://github.com/deadmonkey-hull/hotel-support-bot" target="_blank" rel="noopener">Code on GitHub</a>
+    <a class="btn" href="https://deadmonkey-hull.github.io/sunny-hotel/index.html" target="_blank" rel="noopener">The demo hotel's website</a>
+   </div>
+   <p class="mute" style="margin-top:16px">A personal demo project. The hotel is fictional; questions and answers in the video are from a real test run.</p>
   </div>
-</section>
+  <div class="shot"><img src="assets/handoff.jpg" alt="Guest chat on the left, staff group on the right: the unknown question goes to staff and the reply comes back to the guest" loading="lazy"></div>
+ </div>
 
-<section class="band" id="process" style="padding-top:0">
-  <div class="wrap">
-    <h2>How we work</h2>
-    <div class="steps">
-      <div><h3>1. Your task</h3><p>You describe it in a few sentences and share sample data without private information.</p></div>
-      <div><h3>2. Scope and price</h3><p>I reply with what's included, the timeline and a fixed price. Part is paid upfront.</p></div>
-      <div><h3>3. Early version</h3><p>You try a working version within days and tell me what to change.</p></div>
-      <div><h3>4. Handover</h3><p>You get the code, setup notes, a short video and an honest list of limits.</p></div>
-    </div>
+ <h3 style="margin-top:56px">How it works</h3>
+ <div class="steps">
+  <div class="step"><h3>Read</h3><p>Crawls the website, parses the PDF guide and the Q&amp;A sheet.</p></div>
+  <div class="step"><h3>Find</h3><p>Hybrid search: keywords (BM25) plus meaning (embeddings).</p></div>
+  <div class="step"><h3>Answer</h3><p>The model answers only from the 6 best sections and cites them.</p></div>
+  <div class="step"><h3>Check</h3><p>No answer, no source, or a number not in the source → no reply.</p></div>
+  <div class="step"><h3>Hand over</h3><p>Unknown questions go to staff; their reply goes back to the guest.</p></div>
+ </div>
+
+ <h3 style="margin-top:56px">Models compared on the same 35 hard questions</h3>
+ <div style="overflow-x:auto">
+ <table class="tbl">
+  <thead><tr><th>Model</th><th>Correct</th><th>Wrong</th><th>Time per answer</th></tr></thead>
+  <tbody>
+   <tr class="best"><td>Claude Haiku 5.5 (API)</td><td>92%</td><td>0</td><td>3.2 s</td></tr>
+   <tr><td>qwen2.5:3b (local, Ollama)</td><td>84%</td><td>1</td><td>9.5 s</td></tr>
+   <tr><td>qwen3.5:2b (local, Ollama)</td><td>80%</td><td>2</td><td>12.7 s</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note">Local models keep all data on your own machine, at lower quality. I measure this on your questions before you choose.</p>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <span class="kicker">What I can build for you</span>
+ <h2>Services</h2>
+ <div class="cards">
+  <div class="card hl"><h3>AI support bot</h3><p>A bot that answers customers or staff from your website, FAQ and documents, with sources, and hands over to a person when it isn't sure. Telegram; website chat on request.</p><div class="price">from $120 · 5–10 days</div></div>
+  <div class="card"><h3>Telegram bots</h3><p>Requests, orders and notifications, connected to a Google Sheet or your existing tools. For hotels, schools, clinics, salons and small shops.</p><div class="price">priced per task</div></div>
+  <div class="card"><h3>Automations and fixes</h3><p>Form → spreadsheet → Telegram, emails sorted by AI, fixes to an existing bot. Small, clear tasks done in days.</p><div class="price">priced per task</div></div>
+ </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+ <span class="kicker">How I work</span>
+ <h2>Small steps, visible results</h2>
+ <div class="proc">
+  <div><h3>1. Your task</h3><p>Describe it in a few sentences and share sample content without private data.</p></div>
+  <div><h3>2. Scope and price</h3><p>I reply with what's included, the timeline and a fixed price.</p></div>
+  <div><h3>3. Test on your questions</h3><p>You get a working version and a short report: what it answers, what it refuses.</p></div>
+  <div><h3>4. Handover</h3><p>Code, setup notes and an honest list of limits. You own everything.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap about">
+ <div>
+  <span class="kicker">About me</span>
+  <h2>An ML engineer, not just a bot builder</h2>
+  <p class="soft">I work as an ML/NLP engineer in European product companies, building LLM features, AI agents and search. Freelance projects let me ship small, useful tools for businesses directly. I use AI coding tools to move fast — and I measure the result before calling it done.</p>
+  <div class="tags"><span class="tag">Python</span><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">LangGraph</span><span class="tag">aiogram</span><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">Qdrant</span><span class="tag">Docker</span><span class="tag">AWS</span></div>
+ </div>
+ <div>
+  <div class="small">
+   <h3 style="font-size:17px">Earlier prototype</h3>
+   <p class="soft" style="font-size:15px;margin:0">A first FAQ bot that ran fully on local models with no paid API. It taught me where small models fail — answers that are a “no”, unusual wording — which is why the current bot is tested on exactly those cases.</p>
   </div>
-</section>
+ </div>
+</div></section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap about">
-    <div>
-      <h2>About me</h2>
-      <p>I work as an ML/NLP engineer in European product companies, building LLM features, AI agents and search. Freelance projects let me ship small, useful tools for businesses directly.</p>
-      <p style="color:var(--soft)">I prefer clear, small tasks with a visible result over vague promises.</p>
-    </div>
-    <div>
-      <h3>Tools I use</h3>
-      <div class="tags"><span>Python</span><span>LLMs</span><span>RAG</span><span>LangGraph</span><span>aiogram</span><span>FastAPI</span><span>Ollama</span><span>Qdrant</span><span>Docker</span><span>AWS</span></div>
-    </div>
+<section id="contact"><div class="wrap">
+ <div class="cta">
+  <h2>Have questions your customers ask every day?</h2>
+  <p class="lead" style="margin:0 auto">Send me your website and a few typical questions. I'll tell you what a bot can answer, how long it takes and what it costs.</p>
+  <div class="btns">
+   <a class="btn main" href="https://t.me/kramov_ml" target="_blank" rel="noopener">Telegram @kramov_ml</a>
+   <a class="btn" href="mailto:kirillosicev33@gmail.com">kirillosicev33@gmail.com</a>
   </div>
-</section>
+ </div>
+</div></section>
 
-<section class="band dark" id="contact">
-  <div class="wrap contact">
-    <div>
-      <h2>Have a repetitive task?</h2>
-      <p class="soft">Send me one example of what you want automated. I'll tell you what is realistic, how long it takes and what it costs.</p>
-    </div>
-    <div class="box">
-      <p>Telegram</p><b><a href="https://t.me/kramov_ml" style="color:#fff">@kramov_ml</a></b>
-      <p style="margin-top:14px">Email</p><b style="overflow-wrap:anywhere">kirillosicev33@gmail.com</b>
-    </div>
-  </div>
-</section>
-
-<footer><div class="wrap">Kirill Osintsev. The hotel in the demo is fictional and its data is made up.</div></footer>
-</body>
-</html>
+<footer>Kirill Osintsev · The hotel in the demo is fictional and its data is made up.</footer>
+</body></html>
