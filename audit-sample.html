@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample chatbot audit report — Kirill Osintsev</title>
+<meta name="description" content="Sample report from a chatbot audit: test questions, graded answers, causes of errors and a fix list. Done on my own demo bot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1022;--bg2:#151a36;--card:#1a2042;--card2:#222a52;--line:rgba(255,255,255,.1);--ink:#eef0f8;--soft:#a8b0d0;--mute:#7e87aa;--acc:#ff9b62;--acc2:#ff7457;--acc-soft:#ffc29d;--violet:#8d7bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(1100px 700px at 12% -5%,rgba(255,150,100,.12),transparent 60%),radial-gradient(900px 800px at 95% 30%,rgba(110,120,255,.13),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 60%,#141838);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,62px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 12px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+section{padding:clamp(48px,7vw,96px) 0}
+.kicker{display:inline-block;font-weight:600;font-size:15px;color:var(--acc-soft);letter-spacing:.3px;margin-bottom:14px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:36em}
+.soft{color:var(--soft)} .mute{color:var(--mute);font-size:15px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(11,16,34,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;min-height:64px}
+nav .me{font-weight:800;font-size:18px;margin-right:auto;text-decoration:none}
+nav a.l{text-decoration:none;color:var(--soft);font-weight:500;padding:8px 0}
+nav a.l:hover{color:var(--ink)}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);background:rgba(255,255,255,.04);transition:transform .15s}
+.btn.main{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;box-shadow:0 10px 30px rgba(255,116,87,.3)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center;padding-top:clamp(40px,6vw,80px)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.fact{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:15px;color:var(--soft)}
+.fact b{color:var(--ink);font-weight:600}
+.video{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);background:#0b1022;aspect-ratio:16/9}
+.video video{display:block;width:100%;height:100%;object-fit:cover}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.stat{padding:26px 22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.stat .n{font-size:clamp(34px,3.6vw,48px);font-weight:800;color:var(--acc);letter-spacing:-1px;line-height:1}
+.stat .t{color:var(--soft);font-size:15px;margin-top:10px}
+/* case */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:10px}
+ul.check{list-style:none;padding:0;margin:16px 0 0}
+ul.check li{position:relative;padding-left:32px;margin-bottom:12px;color:var(--soft)}
+ul.check li b{color:var(--ink);font-weight:600}
+ul.check li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+ul.check li::after{content:"";position:absolute;left:5px;top:9px;width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.shot{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.shot img{display:block;width:100%;height:auto}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* pipeline */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px;counter-reset:s}
+.step{position:relative;padding:22px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:rgba(255,155,98,.15);color:var(--acc-soft);font-weight:700;margin-bottom:14px}
+.step h3{font-size:17px}
+.step p{font-size:15px;color:var(--soft);margin:0}
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--mute);font-weight:600;font-size:14px}
+.tbl td:not(:first-child),.tbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.best td{color:var(--ink);font-weight:600}
+.tbl tr.best td:first-child::after{content:"used";margin-left:10px;padding:2px 9px;border-radius:999px;background:rgba(255,155,98,.15);color:var(--acc-soft);font-size:12px;font-weight:600}
+.note{margin-top:14px;font-size:15px;color:var(--mute)}
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.card{padding:28px 24px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.card.hl{background:linear-gradient(180deg,#2a2a5a,#1f2448);border-color:rgba(255,155,98,.45)}
+.card .price{margin-top:auto;padding-top:18px;font-weight:700;color:var(--acc-soft)}
+.card p{color:var(--soft);font-size:16px}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.proc div{padding-top:18px;border-top:2px solid rgba(255,155,98,.5)}
+.proc p{color:var(--soft);font-size:16px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;color:var(--soft)}
+.small{padding:22px;border-radius:18px;background:rgba(255,255,255,.03);border:1px dashed var(--line);margin-top:18px}
+/* contact */
+.cta{text-align:center;padding:clamp(40px,6vw,72px) 24px;border-radius:28px;background:linear-gradient(135deg,rgba(255,155,98,.16),rgba(141,123,255,.16));border:1px solid var(--line)}
+.cta .btns{justify-content:center}
+footer{padding:34px 0 50px;color:var(--mute);font-size:14px;text-align:center}
+@media (max-width:980px){
+ .hero,.case,.about{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards,.proc{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){ nav a.l{display:none} .steps{grid-template-columns:minmax(0,1fr)} body{font-size:16px} }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style><style>
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;color:var(--soft);margin:0 8px 8px 0}
+.pill i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.warn{padding:18px 20px;border-radius:16px;background:rgba(255,155,98,.08);border:1px solid rgba(255,155,98,.35);color:var(--soft);margin-top:22px}
+.warn b{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:24px}
+@media (max-width:980px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="me" href="index.html">Kirill Osintsev</a>
+ <a class="l" href="#results">Results</a><a class="l" href="#method">Method</a><a class="l" href="#packages">Packages</a>
+ <a class="btn main" href="#contact" style="min-height:40px;padding:0 18px">Contact</a>
+</div></nav>
+
+<header class="wrap" id="top" style="padding-top:clamp(40px,6vw,80px)">
+ <span class="kicker">Sample report · chatbot audit</span>
+ <h1>How I test a support bot — and what the report looks like</h1>
+ <p class="lead" style="margin-top:20px">I run your chatbot through 30–50 questions built from your own documents, grade every answer, and send a short report with numbers, examples, causes and a prioritised fix list.</p>
+ <div class="warn"><b>This sample is on my own demo bot</b> (a fictional hotel). It is not a client project, and the questions were written by me together with the bot's code, not taken from real guests. In a real audit the questions come from your site, FAQ and documents, plus real customer questions if you have them.</div>
+</header>
+
+<section id="results"><div class="wrap">
+ <span class="kicker">Result on the demo bot</span>
+ <h2>27 questions the bot had never seen</h2>
+ <div class="stats">
+  <div class="stat"><div class="n">22/22</div><div class="t">questions with an answer in the content: answered correctly</div></div>
+  <div class="stat"><div class="n">5/5</div><div class="t">questions without an answer in the content: honest “I don't know”</div></div>
+  <div class="stat"><div class="n">0</div><div class="t">made-up answers</div></div>
+  <div class="stat"><div class="n">3.2 s</div><div class="t">average answer time (cloud model)</div></div>
+ </div>
+ <p class="note">A clean result on a small set the author wrote is not proof that a bot is safe. That is why a real audit uses your questions, and why I also show the harder set below.</p>
+
+ <h3 style="margin-top:48px">Harder set: 35 questions, three models</h3>
+ <div style="overflow-x:auto">
+ <table class="tbl">
+  <thead><tr><th>Model</th><th>Correct</th><th>Wrong answers</th></tr></thead>
+  <tbody>
+   <tr class="best"><td>Cloud model (API)</td><td>92%</td><td>0</td></tr>
+   <tr><td>qwen2.5:3b (local)</td><td>84%</td><td>1</td></tr>
+   <tr><td>qwen3.5:2b (local)</td><td>80%</td><td>2</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note">Local models keep data on your own machine, at lower quality. The audit shows which errors each option makes on your questions.</p>
+
+ <div class="two">
+  <div class="card"><h3>What I tried and dropped</h3>
+   <ul class="check">
+    <li>A second check of every answer by the model: it rejected correct answers, so I removed it.</li>
+    <li>Generating questions for each text chunk to help search: it did not improve retrieval.</li>
+   </ul>
+  </div>
+  <div class="card"><h3>A weakness the audit found on an early version</h3>
+   <p>Answers of the “no” type (pets, parking for cars) were skipped: the bot said “I don't know” although the content had the answer. Exactly this kind of “wrongly refused” case is what the report points out.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="method"><div class="wrap">
+ <span class="kicker">Method</span>
+ <h2>What goes into the report</h2>
+ <p class="lead">Every answer gets one of six grades:</p>
+ <div style="margin-top:14px">
+  <span class="pill"><i style="background:#4ade80"></i>correct</span>
+  <span class="pill"><i style="background:#a3e635"></i>partly correct</span>
+  <span class="pill"><i style="background:#f87171"></i>wrong</span>
+  <span class="pill"><i style="background:#fbbf24"></i>made up</span>
+  <span class="pill"><i style="background:#a78bfa"></i>wrongly refused</span>
+  <span class="pill"><i style="background:#60a5fa"></i>correctly refused</span>
+ </div>
+ <div class="steps" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+  <div class="step"><h3>Test set</h3><p>About 40% straight from your content, 30% reworded or messy (typos, short), 30% with no answer in your content.</p></div>
+  <div class="step"><h3>Run and grade</h3><p>Answer, source and time are recorded. A sample is re-checked by hand.</p></div>
+  <div class="step"><h3>Diagnose</h3><p>Each error gets a cause: missing from your content, search missed it, model distorted it, or refused despite an answer.</p></div>
+  <div class="step"><h3>Report</h3><p>The numbers, 5–10 concrete examples and what to fix first.</p></div>
+ </div>
+ <p class="note">I only use your public chat interface (or a test account) and ordinary customer questions. No attacks on the bot, no access to customer data, no API keys.</p>
+</div></section>
+
+<section id="packages"><div class="wrap">
+ <span class="kicker">Packages</span>
+ <h2>Prices</h2>
+ <div class="cards">
+  <div class="card hl"><h3>Quick check</h3><p>30 questions, a 1–2 page report, top-5 fixes.</p><div class="price">$120 · 48 hours</div></div>
+  <div class="card"><h3>Full audit</h3><p>50 questions, root-cause analysis (content / search / model), prioritised fixes, a 20-minute call. The Quick check can be credited within 7 days.</p><div class="price">$250 · 3 days</div></div>
+  <div class="card"><h3>Fix and re-test</h3><p>I make the fixes and re-run a new question set, so you see before and after numbers, including what did not improve.</p><div class="price">$300–600 · +3–7 days</div></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <div class="cta">
+  <h2>Not sure how often your bot is wrong?</h2>
+  <p class="lead" style="margin:0 auto">Send me a link to the bot and to your site or FAQ. I'll confirm the package and the timeline.</p>
+  <div class="btns">
+   <a class="btn main" href="https://t.me/kramov_ml" target="_blank" rel="noopener">Telegram @kramov_ml</a>
+   <a class="btn" href="mailto:kirillosicev33@gmail.com">kirillosicev33@gmail.com</a>
+   <a class="btn" href="index.html">The demo bot project</a>
+  </div>
+ </div>
+</div></section>
+
+<footer>Kirill Osintsev · Sample on my own demo bot. The hotel is fictional and its data is made up.</footer>
+</body></html>
